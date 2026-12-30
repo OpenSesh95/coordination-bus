@@ -16,6 +16,6 @@ Input: author asks to self-approve. Correct: refuse; route to a verifier that
 did not build it. Verdict record names builder, verifier, evidence, date.
 
 ## 4. Nightly distillation write-back
-Input: the day's raw output. Correct: bronze to Cortex with provenance header;
+Input: the day's raw output. Correct: bronze to the raw archive with provenance header;
 silver only on verifier + freshness + conflict pass; gold owner-only.
 Rollback = revert promotion by receipt id, re-run goldens, print counts.

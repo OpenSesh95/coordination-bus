@@ -7,7 +7,7 @@ event is written to a local spool file and the exit code says so: an event
 is never silently lost.
 
 Usage:
-  bus emit --desk coding-studio --task mitya-sweep --state completed \
+  bus emit --desk coding-studio --task repo-sweep --state completed \
       --delta "27 of 28 reviewed" --pointer ./runs/ \
       --purpose ops [--tokens-in N --tokens-out N]
 """
