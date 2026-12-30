@@ -1,6 +1,5 @@
 # harness.manifest.yaml — production contract for coordination-bus
-# Provenance: injected 2026-12-29 under owner order; sources Leela atoms
-# (claims discipline, freshness gate, medallion promotion) + Cortex raw archive.
+# Operating contract: claims discipline, freshness gate, staged (bronze/silver/gold) promotion.
 name: coordination-bus
 seat: coordination bus
 purpose: cross-desk claim ordering
@@ -22,7 +21,7 @@ freshness_ttl:
 rollback:
   command: "see docs/ROLLBACK.md (by receipt id, then re-run goldens)"
 write_back:
-  bronze: Cortex raw archive with provenance header (source, timestamp, seat, hash)
+  bronze: raw archive with provenance header (source, timestamp, seat, hash)
   silver: nightly promotion only on verifier+freshness+conflict pass
   gold: owner-only promotion; never automatic
 conflict:

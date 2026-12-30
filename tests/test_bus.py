@@ -21,7 +21,7 @@ def _row(desk, task, state, minutes_ago, **kw):
 
 
 def test_event_shape_and_null_tokens():
-    e = build_event("coding-studio", "mitya-sweep", "completed",
+    e = build_event("coding-studio", "repo-sweep", "completed",
                     delta="done", ts=NOW)
     assert e["tokens_in"] is None and e["tokens_out"] is None
     assert e["state"] == "completed" and e["purpose"] == "ops"
@@ -45,7 +45,7 @@ def test_refusals():
 
 def test_aggregate_counts_exceptions_staleness():
     rows = [
-        _row("coding-studio", "mitya-sweep", "completed", 30, delta="27 of 28"),
+        _row("coding-studio", "repo-sweep", "completed", 30, delta="27 of 28"),
         _row("coding-studio", "bus-build", "started", 5),
         _row("cloud-finops", "duty", "blocked", 60, delta="capacity"),
         _row("token-burn", "meter", "note", 10, purpose="meter",

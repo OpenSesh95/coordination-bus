@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: coordination-bus
+Version: 0.1.0
+Summary: Coordination Bus v1: metadata-only desk event log (BigQuery) + emitter + aggregator.
+Requires-Python: >=3.11
+License-File: LICENSE
+Dynamic: license-file
