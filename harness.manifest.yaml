@@ -1,0 +1,31 @@
+# harness.manifest.yaml — production contract for coordination-bus
+# Provenance: injected 2026-12-29 under owner order; sources Leela atoms
+# (claims discipline, freshness gate, medallion promotion) + Cortex raw archive.
+name: coordination-bus
+seat: coordination bus
+purpose: cross-desk claim ordering
+category: ops
+version: 1.0.0
+prompt_pins:
+  []  # no prompt files discovered; add pins before first promotion
+golden_set:
+  paths: []
+  threshold: 1.0        # golden traces must pass 100%; regression fails CI
+  gate: .github/workflows/golden-gate.yml
+verifier:
+  rule: verifier-never-builder
+  who: a seat/model that did not author the change
+freshness_ttl:
+  live_signal: 5m       # urgent/action-changing: re-read <=5 min old, print source+time
+  liveness_claim: 24h   # dated provider reading or label UNMEASURED
+  price_table: 7d
+rollback:
+  command: "see docs/ROLLBACK.md (by receipt id, then re-run goldens)"
+write_back:
+  bronze: Cortex raw archive with provenance header (source, timestamp, seat, hash)
+  silver: nightly promotion only on verifier+freshness+conflict pass
+  gold: owner-only promotion; never automatic
+conflict:
+  queue_schema: schemas/conflict-queue.schema.json
+  rule: supersede-never-edit; steward ruling_ref required to close
+ladder: [dev, test, cert, main]
