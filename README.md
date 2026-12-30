@@ -2,6 +2,8 @@
 
 🎯 **TL;DR** — a metadata-only event bus for agent fleets: typed events, a secret screen at the door, spool-and-replay delivery, and a witness layer that checks claims against receipts. BigQuery-backed, zero payloads.
 
+> Extracted from a running personal agent-infrastructure system; scrubbed, fresh history where noted. Published Dec 2026.
+
 ## What it does
 
 - **Typed events** — every row carries desk, task, status, purpose, and stated token counts for meter rows; invalid shapes are refused loudly, never stored.
