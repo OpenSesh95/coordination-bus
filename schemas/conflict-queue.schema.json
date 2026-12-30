@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "conflict-queue row",
+  "type": "object",
+  "required": [
+    "id",
+    "claim_a",
+    "claim_b",
+    "opened_at",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "claim_a": {
+      "type": "object",
+      "required": [
+        "value",
+        "source",
+        "timestamp",
+        "seat"
+      ]
+    },
+    "claim_b": {
+      "type": "object",
+      "required": [
+        "value",
+        "source",
+        "timestamp",
+        "seat"
+      ]
+    },
+    "opened_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "open",
+        "ruled",
+        "superseded"
+      ]
+    },
+    "ruling_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "required to close decision-class conflicts"
+    },
+    "superseded_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

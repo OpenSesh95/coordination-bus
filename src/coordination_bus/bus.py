@@ -35,8 +35,8 @@ def _proxies() -> dict:
     base = os.environ.get("HTTPS_PROXY", "")
     if not base:
         return {}
-    private network = base.rsplit(":", 1)[0] + ":3128" if ":" in base else base
-    return {"http": private network, "https": base}
+    private_lane = base.rsplit(":", 1)[0] + ":3128" if ":" in base else base
+    return {"http": private_lane, "https": base}
 
 
 def get_token() -> str:

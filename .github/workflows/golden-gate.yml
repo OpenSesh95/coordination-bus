@@ -1,0 +1,17 @@
+name: golden-gate
+on: [push, pull_request]
+jobs:
+  golden:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Manifest + golden surface present
+        run: |
+          test -f harness.manifest.yaml
+          test -f docs/ROLLBACK.md
+          test -f docs/FRESHNESS.md
+          python3 -c "import json,glob; [json.load(open(f)) for f in glob.glob('schemas/*.json')]"
+          echo "golden-gate: manifest/docs/schemas OK"
+      - name: Run tests if present
+        run: |
+          if [ -d tests ]; then python3 -m pytest -q tests || python3 -m unittest discover -s tests; else echo "no tests dir (0)"; fi

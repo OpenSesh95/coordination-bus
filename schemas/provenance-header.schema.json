@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "provenance header",
+  "type": "object",
+  "required": [
+    "source",
+    "timestamp",
+    "seat",
+    "hash"
+  ],
+  "properties": {
+    "source": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "seat": {
+      "type": "string"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40,64}$"
+    },
+    "freshness": {
+      "enum": [
+        "VERIFIED",
+        "EXPECTED",
+        "ASSUMED",
+        "UNMEASURED"
+      ]
+    }
+  }
+}
